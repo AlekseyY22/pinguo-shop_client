@@ -1,0 +1,120 @@
+'use client'
+
+import { useNewPassword } from '../hooks'
+import { NewPasswordSchema, TypeNewPasswordSchema } from '../schemas'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Eye, EyeOff } from 'lucide-react'
+import { useState } from 'react'
+import ReCAPTCHA from 'react-google-recaptcha'
+import { Controller, useForm } from 'react-hook-form'
+import { toast } from 'sonner'
+
+import {
+  Button,
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  Input,
+} from '@/shared/components/ui'
+import { PUBLIC_URL } from '@/shared/config/url.config'
+
+import { AuthWrapper } from './auth-wrapper'
+import { useTheme } from 'next-themes'
+
+export function NewPasswordForm() {
+  const { theme } = useTheme()
+  //интеграция recaptcha
+  const [recaptchaValue, setRecaptchaValue] = useState<string | null>(null)
+  const [showPassword, setShowPassword] = useState(false)
+
+  const form = useForm<TypeNewPasswordSchema>({
+    //интеграция zod в react-hook-form
+    resolver: zodResolver(NewPasswordSchema),
+    defaultValues: {
+      password: '',
+    },
+  })
+
+  const { newPassword, isLoadingNewPassword } = useNewPassword()
+
+  const onSubmit = (values: TypeNewPasswordSchema) => {
+    if (recaptchaValue) {
+      newPassword({ values, recaptcha: recaptchaValue })
+    } else {
+      toast.error('Пожалуйста, завершите reCAPTCHA')
+    }
+  }
+
+  const togglePasswordVisibility = () => {
+    setShowPassword((prev) => !prev)
+  }
+
+  return (
+    <AuthWrapper
+      heading='Новый пароль'
+      description='Введите новый пароль'
+      backButtonLabel='Войти в аккаунт'
+      backButtonHref={PUBLIC_URL.login()}
+    >
+      <form
+        id='form-new-password'
+        onSubmit={form.handleSubmit(onSubmit)}
+        className='grid gap-2'
+      >
+        <FieldGroup>
+          <Controller
+            name='password'
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor='form-new-password'>Пароль</FieldLabel>
+                <div className='relative flex items-center'>
+                  <Input
+                    {...field}
+                    id='form-new-password'
+                    type={showPassword ? 'text' : 'password'}
+                    aria-invalid={fieldState.invalid}
+                    placeholder='Введите пароль'
+                    disabled={isLoadingNewPassword}
+                    className='pr-10 w-full'
+                  />
+                  <button
+                    type='button'
+                    onClick={togglePasswordVisibility}
+                    disabled={isLoadingNewPassword}
+                    className='absolute right-3 text-gray-400 hover:text-gray-600 transition-colors disabled:opacity-50 cursor-pointer p-1 rounded-md focus-visible:outline-none select-none'
+                    tabIndex={-1}
+                    aria-label={
+                      showPassword ? 'Скрыть пароль' : 'Показать пароль'
+                    }
+                  >
+                    {showPassword ? (
+                      <EyeOff className='size-4' />
+                    ) : (
+                      <Eye className='size-4' />
+                    )}
+                  </button>
+                </div>
+
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+        </FieldGroup>
+        <div className='flex justify-center'>
+          <ReCAPTCHA
+            sitekey={process.env.GOOGLE_RECAPTCHA_SITE_KEY as string}
+            onChange={setRecaptchaValue}
+            theme={theme === 'light' ? 'light' : 'dark'}
+          />
+        </div>
+        <Button type='submit' disabled={isLoadingNewPassword}>
+          Продолжить
+        </Button>
+      </form>
+    </AuthWrapper>
+  )
+}
