@@ -1,6 +1,6 @@
 export function DevPage() {
   return (
-    <div className='min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between p-6 relative overflow-hidden font-sans'>
+    <div className='min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between p-6 relative overflow-hidden font-sans mb-12'>
       {/* Декоративные фоновые эффекты */}
       <div className='absolute top-[-20%] left-[-10%] w-150 h-150 bg-blue-500/10 rounded-full blur-[120px] pointer-events-none' />
       <div className='absolute bottom-[-10%] right-[-10%] w-125 h-125 bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none' />
