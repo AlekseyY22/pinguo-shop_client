@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 
 const HELP_LINKS = [
-  { text: 'О нас', href: '/company/about' },
+  { text: 'О нас', href: '/help/about' },
   { text: 'Возврат', href: '/help/returns' },
   { text: 'Как сделать заказ', href: '/help/order' },
   { text: 'Доставка и оплата', href: '/help/delivery' },
