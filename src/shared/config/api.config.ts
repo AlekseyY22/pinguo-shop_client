@@ -11,6 +11,7 @@ export const API_URL = {
   attributes: (url = '') => API_URL.root(`/attributes/${url}`),
   properties: (url = '') => API_URL.root(`/variant-properties/${url}`),
   categories: (url = '') => API_URL.root(`/categories/${url}`),
+  subcategories: (url = '') => API_URL.root(`/subcategories/${url}`),
   promotions: (url = '') => API_URL.root(`/promotions/${url}`),
   advertisements: (url = '') => API_URL.root(`/advertisements/${url}`),
   deliveries: (url = '') => API_URL.root(`/deliveries/${url}`),

@@ -9,7 +9,6 @@ import { useState } from 'react'
 import ReCAPTCHA from 'react-google-recaptcha'
 import { Controller, useForm } from 'react-hook-form'
 import { toast } from 'sonner'
-
 import {
   Button,
   Field,
@@ -19,9 +18,9 @@ import {
   Input,
 } from '@/shared/components/ui'
 import { PUBLIC_URL } from '@/shared/config/url.config'
-
 import { AuthWrapper } from './auth-wrapper'
 import { useTheme } from 'next-themes'
+import { LogoAuth } from './logo-auth'
 
 export function LoginForm() {
   const { theme } = useTheme()
@@ -61,6 +60,7 @@ export function LoginForm() {
       backButtonLabel='Нет аккауна? Зарегистрируйтесь'
       backButtonHref={PUBLIC_URL.register()}
       isShowSocial
+      logo={<LogoAuth className='h-10 w-10' />}
     >
       <form
         id='form-login'

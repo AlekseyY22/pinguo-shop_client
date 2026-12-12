@@ -8,7 +8,7 @@ import { toast } from 'sonner'
 import { PUBLIC_URL } from '@/shared/config/url.config'
 import { toastMessageHandler } from '@/shared/lib/toast-message-handler'
 
-import { useAuthActions } from '@/features/cart/hooks/useAuthActions'
+import { useAuthActions } from '@/features/cart/hooks/use-auth-actions'
 
 export function useLogin(
   setIsShowTwoFactor: Dispatch<SetStateAction<boolean>>,

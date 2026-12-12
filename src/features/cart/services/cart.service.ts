@@ -25,6 +25,14 @@ export interface ICartItemResponse {
       title: string
       images: string[]
     }
+    properties?: {
+      id: string
+      value: string
+      attribute: {
+        id: string
+        name: string
+      }
+    }[]
   }
 }
 

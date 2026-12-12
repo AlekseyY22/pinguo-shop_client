@@ -25,9 +25,12 @@ const handleResponseError = async (error: any) => {
   // Если сессия протухла (401)
   if (error.response?.status === 401) {
     if (typeof window !== 'undefined') {
+      const pathname = window.location.pathname
+      const isPrivatePage =
+        pathname.startsWith('/dashboard') || pathname.startsWith('/admin')
       // делаем редирект ТОЛЬКО если пользователь НЕ на странице входа!
-      // Если он уже на /auth/login, мы НЕ перезагружаем страницу, давая тоасту спокойно висеть на экране.
-      if (window.location.pathname !== PUBLIC_URL.login()) {
+      // Если он уже на /auth/login, НЕ перезагружаем страницу
+      if (isPrivatePage) {
         window.location.href = PUBLIC_URL.login()
       }
     }

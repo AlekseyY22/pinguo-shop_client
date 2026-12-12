@@ -21,7 +21,7 @@ export function ToggleTheme() {
           <Button
             variant='outline'
             size='icon'
-            className='absolute bottom-5 right-5'
+            className='fixed bottom-3 right-3 md:bottom-5 md:right-5 z-50'
           />
         }
       >

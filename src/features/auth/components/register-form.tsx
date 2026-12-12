@@ -19,6 +19,7 @@ import {
 import { PUBLIC_URL } from '@/shared/config/url.config'
 import { AuthWrapper } from './auth-wrapper'
 import { useTheme } from 'next-themes'
+import { LogoAuth } from './logo-auth'
 
 export function RegisterForm() {
   const { theme } = useTheme()
@@ -55,6 +56,7 @@ export function RegisterForm() {
       backButtonLabel='Уже есть аккаунт? Войти'
       backButtonHref={PUBLIC_URL.login()}
       isShowSocial
+      logo={<LogoAuth className='h-10 w-10' />}
     >
       <form
         id='form-register'

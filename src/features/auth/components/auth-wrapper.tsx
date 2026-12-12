@@ -1,6 +1,5 @@
 import Link from 'next/link'
-import { type PropsWithChildren } from 'react'
-
+import { type ReactNode, type PropsWithChildren } from 'react'
 import {
   Button,
   Card,
@@ -10,7 +9,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/shared/components/ui'
-
 import { AuthSocial } from './auth-social'
 
 interface AuthWrapperProps {
@@ -19,6 +17,7 @@ interface AuthWrapperProps {
   backButtonLabel?: string
   backButtonHref?: string
   isShowSocial?: boolean
+  logo?: ReactNode
 }
 
 export function AuthWrapper({
@@ -28,12 +27,16 @@ export function AuthWrapper({
   backButtonLabel,
   backButtonHref,
   isShowSocial = false,
+  logo,
 }: PropsWithChildren<AuthWrapperProps>) {
   return (
     <Card className='w-100'>
-      <CardHeader className='space-y-2'>
-        <CardTitle className='font-semibold text-xl'>{heading}</CardTitle>
-        {description && <CardDescription>{description}</CardDescription>}
+      <CardHeader className='flex flex-row items-center justify-between gap-4 space-y-0'>
+        <div className='flex flex-col space-y-1.5'>
+          <CardTitle className='font-semibold text-xl'>{heading}</CardTitle>
+          {description && <CardDescription>{description}</CardDescription>}
+        </div>
+        {logo && <div className='shrink-0 text-primary'>{logo}</div>}
       </CardHeader>
       <CardContent>
         {children}

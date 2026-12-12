@@ -17,6 +17,7 @@ export const PUBLIC_URL = {
   product: (id = '') => PUBLIC_URL.root(`/product/${id}`),
   variant: (id = '') => PUBLIC_URL.root(`/variant/${id}`),
   category: (id = '') => PUBLIC_URL.root(`/category/${id}`),
+  subcategory: (id = '') => PUBLIC_URL.root(`/category/subcategory/${id}`),
 }
 
 export const DASHBOARD_URL = {
@@ -41,6 +42,10 @@ export const ADMIN_URL = {
   categories: () => ADMIN_URL.root('/categories'),
   categoryCreate: () => ADMIN_URL.root('/categories/create'),
   categoryEdit: (id = '') => ADMIN_URL.root(`/categories/${id}`),
+
+  subcategories: () => ADMIN_URL.root('/subcategories'),
+  subcategoryCreate: () => ADMIN_URL.root('/subcategories/create'),
+  subcategoryEdit: (id = '') => ADMIN_URL.root(`/subcategories/${id}`),
 
   products: () => ADMIN_URL.root('/products'),
   productCreate: () => ADMIN_URL.root('/products/create'),

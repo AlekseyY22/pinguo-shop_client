@@ -1,3 +1,12 @@
+import { NO_INDEX_PAGE } from '@/shared/constants/seo.constants'
+import { Metadata } from 'next'
+import { Admin } from './admin'
+
+export const metadata: Metadata = {
+  title: 'Управление магазином',
+  ...NO_INDEX_PAGE,
+}
+
 export default function AdminPage() {
-  return <div>AdminPage</div>
+  return <Admin />
 }

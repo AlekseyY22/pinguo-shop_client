@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { DASHBOARD_URL, PUBLIC_URL } from '@/shared/config/url.config'
-import { useAuthActions } from '@/features/cart/hooks/useAuthActions'
+import { useAuthActions } from '@/features/cart/hooks/use-auth-actions'
 
 export function useVerification() {
   const router = useRouter()

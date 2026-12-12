@@ -4,7 +4,6 @@ import { authService } from '../services/auth.service'
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { FaGoogle, FaYandex } from 'react-icons/fa'
-
 import { Button } from '@/shared/components/ui'
 
 export function AuthSocial() {
