@@ -1,6 +1,6 @@
 'use client'
 
-import { IFilterParams } from '@/features/variant/types/variant.interface'
+import { IFilterParams } from '@/features/product/types/product.interface'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useParams } from 'next/navigation'
 import { useCallback, useMemo, useState } from 'react'
