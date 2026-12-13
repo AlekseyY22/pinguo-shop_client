@@ -69,7 +69,7 @@ export const orderAdminColumns = [
   }),
   columnHelper.accessor('username', {
     header: ({ column }) => (
-      <SortableHeader column={column} title='Имя покупателя' />
+      <SortableHeader column={column} title='Имя пользователя' />
     ),
   }),
   columnHelper.accessor('status', {
