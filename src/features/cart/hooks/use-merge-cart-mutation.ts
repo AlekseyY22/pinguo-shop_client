@@ -1,12 +1,9 @@
 // Импортируем ключ кэша из основного хука корзины
 import type { ICartItemResponse } from '../services/cart.service'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-
 import { axiosClient } from '@/shared/api/api.interceptors'
 import { API_URL } from '@/shared/config/api.config'
-
 import { useCartStore } from '@/store/cart.store'
-
 import { CART_QUERY_KEY } from './use-cart'
 
 export const useMergeCartMutation = () => {

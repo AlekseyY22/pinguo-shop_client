@@ -42,7 +42,6 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'pinguo-shop-server.vercel.app',
-        port: '4000',
         pathname: '/api/uploads/**',
       },
     ],
