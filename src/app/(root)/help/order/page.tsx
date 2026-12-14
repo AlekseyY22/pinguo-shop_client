@@ -37,7 +37,7 @@ const STEPS = [
 
 export default function HowToOrderPage() {
   return (
-    <main className='max-w-4xl mx-auto px-4 md:px-8 py-10 text-gray-800 dark:text-gray-200'>
+    <main className='mx-auto px-4 md:px-8 py-10 text-gray-800 dark:text-gray-200'>
       <h1 className='text-2xl md:text-3xl font-bold mb-6'>Как сделать заказ</h1>
 
       <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
