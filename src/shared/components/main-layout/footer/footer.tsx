@@ -16,7 +16,7 @@ const LEGAL_INFO = {
   tradeRegistry:
     'Включён в Торговый реестр Республики Беларусь 01.01.2026, рег. № 000001',
   address:
-    'Юр. адрес: 222201, Республика Беларусь, Минская обл., г. Смолевичи, ул. А.Лфвданского, д. 5',
+    'Юр. адрес: 222201, Республика Беларусь, Минская обл., г. Смолевичи, ул. А.Лявданского, д. 5',
   schedule:
     'Приём заказов через сайт: круглосуточно. Консультации: Пн–Пт 09:00–18:00',
   phone: '+375 (29) 000-00-00',
@@ -28,9 +28,9 @@ const PAYMENT_BADGES = ['VISA', 'MasterCard', 'БЕЛКАРТ', 'ЕРИП', 'beP
 
 export function Footer() {
   return (
-    <footer className='flex flex-col border-t border-gray-200 dark:border-zinc-800 mt-10 text-gray-700 dark:text-gray-300'>
-      {/* 1. Блок навигации */}
-      <nav aria-label='Покупателям' className='py-5 px-4'>
+    <footer className='w-full flex flex-col border-t border-gray-200 dark:border-zinc-800 mt-10 text-gray-700 dark:text-gray-300'>
+      {/* 1. Блок навигации на всю ширину */}
+      <nav aria-label='Покупателям' className='w-full py-5 px-4 md:px-8'>
         <ul className='flex flex-col gap-2.5 justify-around w-full md:flex-row'>
           {HELP_LINKS.map((link) => (
             <li key={link.href} className='text-center md:text-left'>
@@ -45,9 +45,9 @@ export function Footer() {
         </ul>
       </nav>
 
-      {/* 2. Разделительная линия и блок с УНП / реквизитами */}
-      <div className='border-t border-gray-200 dark:border-zinc-800 py-5 px-4'>
-        <div className='max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-gray-500 dark:text-gray-400 text-center md:text-left'>
+      {/* 2. Разделительная линия и блок с УНП / реквизитами на всю ширину */}
+      <div className='w-full border-t border-gray-200 dark:border-zinc-800 py-5 px-4 md:px-8'>
+        <div className='w-full grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-gray-500 dark:text-gray-400 text-center md:text-left'>
           <div className='space-y-1'>
             <p className='font-semibold text-gray-700 dark:text-gray-200'>
               {LEGAL_INFO.owner}, {LEGAL_INFO.unp}
@@ -94,7 +94,7 @@ export function Footer() {
       </div>
 
       {/* 3. Копирайт */}
-      <div className='p-4 border-t border-gray-200 dark:border-zinc-800 flex justify-center items-center text-xs text-gray-500'>
+      <div className='w-full p-4 border-t border-gray-200 dark:border-zinc-800 flex justify-center items-center text-xs text-gray-500'>
         <div className='font-semibold'>
           © {new Date().getFullYear()} Pinguo Shop
         </div>
