@@ -18,6 +18,7 @@ import {
 import { LogIn, Settings } from 'lucide-react'
 import { LuLogOut } from 'react-icons/lu'
 import Link from 'next/link'
+import Image from 'next/image'
 
 export function ProfileButton() {
   const { user, isLoading } = useProfile()
@@ -36,8 +37,19 @@ export function ProfileButton() {
         <DropdownMenu>
           <DropdownMenuTrigger>
             <Avatar>
-              <AvatarImage src={user.picture} />
-              <AvatarFallback>{user.displayName.slice(0, 1)}</AvatarFallback>
+              <AvatarImage
+                src={user.picture ?? undefined}
+                alt={user.displayName || 'Аватар пользователя'}
+              />
+              <AvatarFallback className='p-0 overflow-hidden'>
+                <Image
+                  src='/no-user-image.png'
+                  alt='Аватар по умолчанию'
+                  width={40}
+                  height={40}
+                  className='h-full w-full object-cover'
+                />
+              </AvatarFallback>
             </Avatar>
           </DropdownMenuTrigger>
           <DropdownMenuContent className='w-40' align='end'>
