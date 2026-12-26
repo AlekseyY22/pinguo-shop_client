@@ -10,18 +10,25 @@ import { Button, Input } from '../../ui'
 import { Loader2, Search, SearchX, X } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { IProductImage } from '@/features/product/types/product.interface'
+import { getVariantImage } from '@/shared/lib/get-variant-image'
 
 interface IVariant {
   id: string
   price: string | number
   discount?: number
   stock: number
+  properties?: {
+    value: string
+    attributeId?: string
+    attribute: { name: string }
+  }[]
 }
 
 interface IProduct {
   id: string
   title: string
-  images: string[]
+  images: IProductImage[]
   variants: IVariant[]
 }
 
@@ -230,11 +237,13 @@ export function SearchInput({ className }: Props) {
 
             {products.map((product) => {
               const priceInfo = getProductPriceInfo(product)
+              const mainVariant = product.variants?.[0]
               // Строгая проверка наличия первой картинки в массиве
-              const imageUrl =
-                product.images && product.images.length > 0
-                  ? product.images[0]
-                  : null
+              const imageUrl = getVariantImage(
+                product.images,
+                mainVariant?.properties,
+                '',
+              )
               const targetVariantId =
                 product.variants && product.variants.length > 0
                   ? product.variants[0].id

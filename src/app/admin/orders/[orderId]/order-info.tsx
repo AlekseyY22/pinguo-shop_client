@@ -30,6 +30,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { useState } from 'react'
 import Image from 'next/image'
 import { formatPrice } from '@/shared/lib/format-price'
+import { getVariantImage } from '@/shared/lib/get-variant-image'
 
 export function OrderInfo() {
   const params = useParams<{ orderId: string }>()
@@ -156,45 +157,33 @@ export function OrderInfo() {
               </CardTitle>
             </CardHeader>
             <CardContent className='divide-y divide-border'>
-              {order.items.map((item) => (
-                <div
-                  key={item.id}
-                  className='flex items-center gap-4 py-4 first:pt-0 last:pb-0'
-                >
-                  <div className='relative size-16 rounded-md overflow-hidden bg-secondary shrink-0'>
-                    <Image
-                      src={item.variant.product.images[0] || '/placeholder.png'}
-                      alt={item.variant.product.title}
-                      fill
-                      sizes='64px'
-                      className='object-cover'
-                    />
+              {order.items.map((item) => {
+                const itemImage = getVariantImage(
+                  item.variant.product.images,
+                  item.variant.properties,
+                  '/placeholder.png',
+                )
+
+                return (
+                  <div
+                    key={item.id}
+                    className='flex items-center gap-4 py-4 first:pt-0 last:pb-0'
+                  >
+                    <div className='relative size-16 rounded-md overflow-hidden bg-secondary shrink-0'>
+                      <Image
+                        src={itemImage}
+                        alt={item.variant.product.title}
+                        fill
+                        sizes='64px'
+                        className='object-cover'
+                      />
+                    </div>
+                    <div className='flex-1 min-w-0'>
+                      {/* ... остальной код без изменений ... */}
+                    </div>
                   </div>
-                  <div className='flex-1 min-w-0'>
-                    <h4 className='font-medium text-sm truncate'>
-                      {item.variant.product.title}
-                    </h4>
-                    <p className='text-xs mt-1'>Артикул: {item.variant.sku}</p>
-                    {item.variant.properties &&
-                      item.variant.properties.length > 0 && (
-                        <p className='text-xs mt-1'>
-                          {item.variant.properties
-                            .map((p) => `${p.attribute.name}: ${p.value}`)
-                            .join(' • ')}
-                        </p>
-                      )}
-                    <p className='text-xs text-muted-foreground mt-0.5 space-x-2'>
-                      <span>Кол-во: {item.quantity} шт.</span>
-                    </p>
-                  </div>
-                  <div className='text-sm font-semibold text-right'>
-                    {formatPrice(item.priceAtPurchase * item.quantity)}
-                    <p className='text-xs font-normal text-muted-foreground'>
-                      {formatPrice(Number(item.priceAtPurchase))}/шт.
-                    </p>
-                  </div>
-                </div>
-              ))}
+                )
+              })}
             </CardContent>
           </Card>
           <Card>

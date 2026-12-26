@@ -4,6 +4,7 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { Variant } from './variant'
+import { getVariantImage } from '@/shared/lib/get-variant-image'
 
 interface VariantPageProps {
   params: Promise<{ variantId: string }>
@@ -32,12 +33,17 @@ export async function generateMetadata({
   const { variantId } = await params
   const data = await getProducts(variantId)
   if (!data) return { title: 'Товар не найден' }
+  // Подбираем URL картинки под цвет конкретного варианта (или первую общую)
+  const previewImageUrl = getVariantImage(
+    data.product.images,
+    data.variant.properties,
+  )
   return {
     title: data.product.title,
     openGraph: {
       images: [
         {
-          url: data.product.images[0],
+          url: previewImageUrl,
           width: 1000,
           height: 1000,
           alt: data.product.title,
