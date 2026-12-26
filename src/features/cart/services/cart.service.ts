@@ -1,3 +1,4 @@
+import { IProductImage } from '@/features/product/types/product.interface'
 import { axiosClient } from '@/shared/api/api.interceptors'
 import { API_URL } from '@/shared/config/api.config'
 
@@ -23,7 +24,7 @@ export interface ICartItemResponse {
     product: {
       id: string
       title: string
-      images: string[]
+      images: IProductImage[]
     }
     properties?: {
       id: string

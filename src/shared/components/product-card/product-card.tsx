@@ -8,6 +8,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
 import { FavoriteToggleButton } from './favorite-toggle-button'
+import { getVariantImage } from '@/shared/lib/get-variant-image'
 
 interface IProductCardProps {
   product: IProduct
@@ -30,7 +31,7 @@ export function ProductCard({
   const [isPending, startTransition] = useTransition()
 
   const { id, price, discount, stock } = variant || {}
-  const productImage = product?.images?.[0]
+  const productImage = getVariantImage(product?.images, variant?.properties, '')
 
   const currentPriceNum = parseFloat(price) || 0
   const hasDiscount = discount > 0

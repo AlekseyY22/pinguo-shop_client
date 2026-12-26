@@ -51,17 +51,10 @@ export function ProductDetails({
         ) / 10
       : 0
 
-  // Стейт для активного (большого) изображения в галерее
-  const productImages = product.images?.length
-    ? product.images
-    : ['no-user-image.png']
-  const [activeImage, setActiveImage] = useState(productImages[0])
-
   // Вычисляем процент заполнения звезд рейтинга (для золотой заливки)
   const ratingPercentage = (averageRating / 5) * 100
 
   //Характеристики текущего варианта
-
   const currentSelection = useMemo(() => {
     const map: Record<string, string> = {}
     variant.properties?.forEach((prop) => {
@@ -69,6 +62,41 @@ export function ProductDetails({
     })
     return map
   }, [variant.properties])
+
+  // 1. Определяем выбранный цвет текущего варианта
+  const selectedColor = useMemo(() => {
+    const colorEntry = Object.entries(currentSelection).find(
+      ([attrName]) => attrName.trim().toLowerCase() === 'цвет',
+    )
+    return colorEntry?.[1]?.trim().toLowerCase() ?? null
+  }, [currentSelection])
+
+  // 2. Фильтруем галерею: фото выбранного цвета + общие фото (где attributeValue === null)
+  const productImages = useMemo(() => {
+    const allImages = product.images ?? []
+    if (!allImages.length) return ['/no-user-image.png']
+
+    if (!selectedColor) {
+      return allImages.map((img) => img.url)
+    }
+
+    const colorImages = allImages.filter(
+      (img) => img.attributeValue?.trim().toLowerCase() === selectedColor,
+    )
+    const commonImages = allImages.filter((img) => !img.attributeValue)
+
+    const result =
+      colorImages.length > 0 ? [...colorImages, ...commonImages] : allImages
+
+    return result.map((img) => img.url)
+  }, [product.images, selectedColor])
+
+  // 3. Стейт выбранной вручную миниатюры с автосбросом при смене цвета
+  const [manualImage, setManualImage] = useState<string | null>(null)
+  const activeImage =
+    manualImage && productImages.includes(manualImage)
+      ? manualImage
+      : productImages[0]
 
   // Группировка всех уникальных характеристик по всем вариантам товара
   const attributeGroups = useMemo(() => {
@@ -85,7 +113,7 @@ export function ProductDetails({
     return groups
   }, [allVariants])
 
-  // 3. Подбор наиболее подходящего варианта при клике на характеристику
+  // Подбор наиболее подходящего варианта при клике на характеристику
   const findMatchingVariant = (attrName: string, attrValue: string) => {
     const desired = { ...currentSelection, [attrName]: attrValue }
     let bestMatch = allVariants[0]
@@ -119,6 +147,20 @@ export function ProductDetails({
 
     if (nextVariant && nextVariant.id !== variant.id) {
       onSelectVariant(nextVariant.id)
+    }
+  }
+
+  // Предзагрузка фото цвета при наведении на кнопку
+  const handlePreloadColorImage = (attrName: string, attrValue: string) => {
+    if (attrName.trim().toLowerCase() !== 'цвет') return
+    const targetImg = product.images?.find(
+      (img) =>
+        img.attributeValue?.trim().toLowerCase() ===
+        attrValue.trim().toLowerCase(),
+    )
+    if (targetImg && typeof window !== 'undefined') {
+      const preload = new window.Image()
+      preload.src = targetImg.url
     }
   }
 
@@ -201,9 +243,9 @@ export function ProductDetails({
                 const isCurrent = activeImage === imgUrl
                 return (
                   <button
-                    key={index}
+                    key={imgUrl}
                     type='button'
-                    onClick={() => setActiveImage(imgUrl)}
+                    onClick={() => setManualImage(imgUrl)}
                     className={`w-12 h-auto shrink-0 bg-white border rounded-md overflow-hidden p-2 transition-all ${
                       isCurrent
                         ? 'border-orange-300 ring-2 ring-orange-300'

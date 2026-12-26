@@ -2,12 +2,21 @@ import { IReview } from '@/features/review/types/review.interface'
 import { ISubcategory } from '@/features/subcategory/types/subcategory.interface'
 import { IVariant } from '@/features/variant/types/variant.interface'
 
+export interface IProductImage {
+  id?: string
+  url: string
+  order: number
+  productId?: string
+  attributeId?: string | null
+  attributeValue?: string | null
+}
+
 export interface IProduct {
   id: string
   createdAt: string
   title: string
   description: string
-  images: string[]
+  images: IProductImage[]
   subcategory: ISubcategory
   reviews: IReview[]
   variants: IVariant[]

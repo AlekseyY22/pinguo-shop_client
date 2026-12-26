@@ -16,6 +16,7 @@ import { formatPrice } from '@/shared/lib/format-price'
 import Link from 'next/link'
 import { Button } from '@/shared/components/ui'
 import { toast } from 'sonner'
+import { getVariantImage } from '@/shared/lib/get-variant-image'
 
 const EMPTY_CART: ICartItem[] = []
 
@@ -100,6 +101,10 @@ export function Cart() {
             const basePrice = Number(item.variant.price)
             const finalPrice =
               basePrice - (basePrice * item.variant.discount) / 100
+            const itemImage = getVariantImage(
+              item.variant.product.images,
+              item.variant.properties,
+            )
 
             return (
               <div
@@ -108,7 +113,7 @@ export function Cart() {
               >
                 <div className='flex items-center gap-4'>
                   <Image
-                    src={item.variant.product.images[0]}
+                    src={itemImage}
                     alt={item.variant.product.title}
                     width={160}
                     height={160}
