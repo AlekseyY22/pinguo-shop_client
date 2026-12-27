@@ -25,7 +25,7 @@ export function LastUsers({ data }: ILastUsersProps) {
           data.map((user) => (
             <div className='flex items-center mt-5' key={user.id}>
               <Image
-                src={user.picture}
+                src={user.picture || '/no-user-image.png'}
                 width={40}
                 height={40}
                 alt={user.name}
