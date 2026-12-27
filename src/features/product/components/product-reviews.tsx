@@ -40,7 +40,7 @@ export function ProductReviews({ product }: ProductReviewsProps) {
               <div className='flex justify-between'>
                 <div className='flex items-center gap-x-4 font-medium'>
                   <Image
-                    src={review.user.picture}
+                    src={review.user.picture || '/no-user-image.png'}
                     alt={review.user.displayName}
                     width={40}
                     height={40}
