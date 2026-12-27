@@ -192,7 +192,7 @@ export function ProductForm({ product, subcategories }: IProductFormProps) {
 
               return (
                 <Field data-invalid={fieldState.invalid} className='mt-4'>
-                  <FieldLabel htmlFor='product-image'>Картинки</FieldLabel>
+                  <FieldLabel>Картинки</FieldLabel>
 
                   <ImageUpload
                     isDisabled={isPending}
