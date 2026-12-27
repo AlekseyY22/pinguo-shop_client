@@ -72,31 +72,34 @@ export function ProductDetails({
   }, [currentSelection])
 
   // 2. Фильтруем галерею: фото выбранного цвета + общие фото (где attributeValue === null)
-  const productImages = useMemo(() => {
-    const allImages = product.images ?? []
-    if (!allImages.length) return ['/no-user-image.png']
-
-    if (!selectedColor) {
-      return allImages.map((img) => img.url)
+  const allProductImages = useMemo(() => {
+    const imgs = product.images ?? []
+    if (!imgs.length) {
+      return [{ url: '/no-user-image.png', attributeValue: null }]
     }
+    return imgs
+  }, [product.images])
 
-    const colorImages = allImages.filter(
+  // 3. Главная картинка по умолчанию для текущего цвета
+  const colorDefaultImage = useMemo(() => {
+    if (!selectedColor) return allProductImages[0].url
+
+    const matched = allProductImages.find(
       (img) => img.attributeValue?.trim().toLowerCase() === selectedColor,
     )
-    const commonImages = allImages.filter((img) => !img.attributeValue)
+    return matched ? matched.url : allProductImages[0].url
+  }, [allProductImages, selectedColor])
 
-    const result =
-      colorImages.length > 0 ? [...colorImages, ...commonImages] : allImages
+  // 4. Ручной выбор миниатюры с автосбросом при смене цвета
+  const [manualSelection, setManualSelection] = useState<{
+    url: string
+    forColor: string | null
+  } | null>(null)
 
-    return result.map((img) => img.url)
-  }, [product.images, selectedColor])
-
-  // 3. Стейт выбранной вручную миниатюры с автосбросом при смене цвета
-  const [manualImage, setManualImage] = useState<string | null>(null)
   const activeImage =
-    manualImage && productImages.includes(manualImage)
-      ? manualImage
-      : productImages[0]
+    manualSelection && manualSelection.forColor === selectedColor
+      ? manualSelection.url
+      : colorDefaultImage
 
   // Группировка всех уникальных характеристик по всем вариантам товара
   const attributeGroups = useMemo(() => {
@@ -148,6 +151,26 @@ export function ProductDetails({
     if (nextVariant && nextVariant.id !== variant.id) {
       onSelectVariant(nextVariant.id)
     }
+  }
+
+  // 5. Клик по миниатюре: меняем фото и переключаем цвет варианта, если у фото указан цвет
+  const handleThumbnailClick = (img: {
+    url: string
+    attributeValue?: string | null
+  }) => {
+    const imgColor = img.attributeValue?.trim()
+    if (imgColor && imgColor.toLowerCase() !== selectedColor) {
+      const colorAttrName = Object.keys(attributeGroups).find(
+        (name) => name.trim().toLowerCase() === 'цвет',
+      )
+      if (colorAttrName) {
+        setManualSelection({ url: img.url, forColor: imgColor.toLowerCase() })
+        handleSelectOption(colorAttrName, imgColor)
+        return
+      }
+    }
+
+    setManualSelection({ url: img.url, forColor: selectedColor })
   }
 
   // Предзагрузка фото цвета при наведении на кнопку
@@ -239,13 +262,13 @@ export function ProductDetails({
 
             {/* 2. Полоса миниатюр */}
             <div className='flex flex-nowrap gap-3 overflow-x-auto p-2 scrollbar-none w-full shrink-0'>
-              {productImages.map((imgUrl, index) => {
-                const isCurrent = activeImage === imgUrl
+              {allProductImages.map((img, index) => {
+                const isCurrent = activeImage === img.url
                 return (
                   <button
-                    key={imgUrl}
+                    key={`${img.url}-${index}`}
                     type='button'
-                    onClick={() => setManualImage(imgUrl)}
+                    onClick={() => handleThumbnailClick(img)}
                     className={`w-12 h-auto shrink-0 bg-white border rounded-md overflow-hidden p-2 transition-all ${
                       isCurrent
                         ? 'border-orange-300 ring-2 ring-orange-300'
@@ -253,7 +276,7 @@ export function ProductDetails({
                     }`}
                   >
                     <Image
-                      src={imgUrl}
+                      src={img.url}
                       alt={`Превью ${index + 1}`}
                       width={75}
                       height={75}
