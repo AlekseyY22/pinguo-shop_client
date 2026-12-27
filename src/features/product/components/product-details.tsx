@@ -173,20 +173,6 @@ export function ProductDetails({
     setManualSelection({ url: img.url, forColor: selectedColor })
   }
 
-  // Предзагрузка фото цвета при наведении на кнопку
-  const handlePreloadColorImage = (attrName: string, attrValue: string) => {
-    if (attrName.trim().toLowerCase() !== 'цвет') return
-    const targetImg = product.images?.find(
-      (img) =>
-        img.attributeValue?.trim().toLowerCase() ===
-        attrValue.trim().toLowerCase(),
-    )
-    if (targetImg && typeof window !== 'undefined') {
-      const preload = new window.Image()
-      preload.src = targetImg.url
-    }
-  }
-
   const handleAddToCart = (variantId: string, productId: string) => {
     // Если в express-session есть активная сессия, дублируем запрос на бэкенд
     addToCartMutation.mutate(
