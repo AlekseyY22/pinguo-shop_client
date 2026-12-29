@@ -5,12 +5,15 @@ import { ICategory } from '@/features/category/types/category.interface'
 import Image from 'next/image'
 import Link from 'next/link'
 
-interface CatalogTitle {
+interface CategoriesCatalogProps {
   title: string
+  limit?: number
 }
 
-export function CategoriesCatalog({ title }: CatalogTitle) {
-  const { categories, isLoading } = useGetCategories()
+export function CategoriesCatalog({ title, limit }: CategoriesCatalogProps) {
+  const { categories, isLoading } = useGetCategories(
+    limit ? { page: 1, perPage: limit } : undefined,
+  )
 
   if (isLoading) {
     return (

@@ -3,15 +3,20 @@
 import { useQuery } from '@tanstack/react-query'
 import { categoryService } from '../services/category.service'
 
-export const useGetCategories = () => {
-  const { data: categories, isLoading } = useQuery({
-    queryKey: ['all_categories'],
-    queryFn: () => categoryService.getAll(),
-    select: (data) => data?.categories || [],
+interface GetCategoriesParams {
+  page?: number
+  perPage?: number
+}
+
+export const useGetCategories = (params?: GetCategoriesParams) => {
+  const { data, isLoading } = useQuery({
+    queryKey: ['all_categories', params],
+    queryFn: () => categoryService.getAll(params?.page, params?.perPage),
   })
 
   return {
-    categories,
+    categories: data?.categories || [],
+    meta: data?.meta,
     isLoading,
   }
 }

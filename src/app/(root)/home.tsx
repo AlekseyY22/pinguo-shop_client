@@ -17,7 +17,7 @@ export function Home({ products }: HomeProps) {
   return (
     <>
       <PrimarySlider />
-      <CategoriesCatalog title='Популярные категории' />
+      <CategoriesCatalog title='Популярные категории' limit={4} />
       <Promotions />
       {hasProducts && <Catalog title='Популярные товары' products={products} />}
       <Advertisement />
